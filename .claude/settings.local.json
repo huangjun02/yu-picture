@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cmd //c \"ren \\\\\"yu-picgture-backend\\\\\" \\\\\"yu-picture-backend\\\\\"\")",
+      "Bash(powershell -Command \"Rename-Item -Path 'yu-picgture-backend' -NewName 'yupicture-backend' -Force\")",
+      "Bash(powershell -Command \"Get-ChildItem 'yu-picgture-backend' | Select-Object Name\")",
+      "Bash(powershell -Command \"Remove-Item -Path 'yu-picture-backend' -Recurse -Force -ErrorAction SilentlyContinue; Rename-Item -LiteralPath 'yu-picgture-backend' -NewName 'yu-picture-backend'\")"
+    ]
+  }
+}
