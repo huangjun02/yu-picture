@@ -6,12 +6,12 @@
       </a-layout-header>
 
       <a-layout-content class="content">
-        <router-view/>
+        <router-view />
       </a-layout-content>
 
       <a-layout-footer class="footer">
         <a href="https://www.codefather.cn" target="_blank">
-          编程导航 by 程序员鱼皮
+          编程导航 by 程序猿时光机
         </a>
       </a-layout-footer>
     </a-layout>
@@ -19,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-import GlobalHeader from '@/components/icons/GlobalHeader.vue'
+import GlobalHeader from "@/components/icons/GlobalHeader.vue"
 </script>
 
 <style scoped>
@@ -32,12 +32,10 @@ import GlobalHeader from '@/components/icons/GlobalHeader.vue'
   height: 64px;
   line-height: 64px;
 }
-
 .content {
   padding: 24px;
   background: #f5f5f5;
 }
-
 .footer {
   text-align: center;
   background: #f5f5f5;
