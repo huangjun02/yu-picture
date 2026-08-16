@@ -182,7 +182,7 @@ async function loadPicture() {
   }
   picture.value = null
   try {
-    const res = await getPictureVoByIdUsingGet({ id: pictureId.value })
+    const res = await getPictureVoByIdUsingGet({ id: pictureId.value } as any)
     if (res.data.code === 0 && res.data.data) {
       picture.value = res.data.data
       loadRelated()

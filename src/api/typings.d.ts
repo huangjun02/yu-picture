@@ -5,6 +5,24 @@ declare namespace API {
     message?: string
   }
 
+  type BaseResponseInt_ = {
+    code?: number
+    data?: number
+    message?: string
+  }
+
+  type BaseResponseListCOSObjectSummary_ = {
+    code?: number
+    data?: COSObjectSummary[]
+    message?: string
+  }
+
+  type BaseResponseListString_ = {
+    code?: number
+    data?: string[]
+    message?: string
+  }
+
   type BaseResponseLoginUserVO_ = {
     code?: number
     data?: LoginUserVO
@@ -14,6 +32,12 @@ declare namespace API {
   type BaseResponseLong_ = {
     code?: number
     data?: number
+    message?: string
+  }
+
+  type BaseResponseMapStringObject_ = {
+    code?: number
+    data?: Record<string, any>
     message?: string
   }
 
@@ -71,6 +95,23 @@ declare namespace API {
     message?: string
   }
 
+  type completeMultipartUsingPOSTParams = {
+    /** key */
+    key: string
+    /** uploadId */
+    uploadId: string
+  }
+
+  type COSObjectSummary = {
+    bucketName?: string
+    etag?: string
+    key?: string
+    lastModified?: string
+    owner?: Owner
+    size?: number
+    storageClass?: string
+  }
+
   type DeleteRequest = {
     id?: number
   }
@@ -95,6 +136,11 @@ declare namespace API {
     id?: number
   }
 
+  type initMultipartUsingPOSTParams = {
+    /** key */
+    key: string
+  }
+
   type LoginUserVO = {
     createTime?: string
     editTime?: string
@@ -107,6 +153,13 @@ declare namespace API {
     userRole?: string
     vipExpireTime?: string
     vipNumber?: number
+  }
+
+  type MapStringString_ = true
+
+  type Owner = {
+    displayName?: string
+    id?: string
   }
 
   type PagePicture_ = {
@@ -146,6 +199,10 @@ declare namespace API {
     picScale?: number
     picSize?: number
     picWidth?: number
+    reviewMessage?: string
+    reviewStatus?: number
+    reviewTime?: string
+    reviewerId?: number
     tags?: string
     updateTime?: string
     url?: string
@@ -172,11 +229,20 @@ declare namespace API {
     picScale?: number
     picSize?: number
     picWidth?: number
+    reviewMessage?: string
+    reviewStatus?: number
+    reviewerId?: number
     searchText?: string
     sortField?: string
     sortOrder?: string
     tags?: string[]
     userId?: number
+  }
+
+  type PictureReviewRequest = {
+    id?: number
+    reviewMessage?: string
+    reviewStatus?: number
   }
 
   type PictureTagCategory = {
@@ -190,6 +256,21 @@ declare namespace API {
     introduction?: string
     name?: string
     tags?: string[]
+  }
+
+  type PictureUploadByBatchRequest = {
+    count?: number
+    namePrefix?: string
+    searchText?: string
+  }
+
+  type PictureUploadByUrlRequest = {
+    category?: string
+    id?: number
+    introduction?: string
+    name?: string
+    tags?: string[]
+    url?: string
   }
 
   type PictureVO = {
@@ -211,9 +292,66 @@ declare namespace API {
     userId?: number
   }
 
+  type testCopyUsingPOSTParams = {
+    /** destBucket */
+    destBucket?: string
+    /** destKey */
+    destKey: string
+    /** srcBucket */
+    srcBucket?: string
+    /** srcKey */
+    srcKey: string
+  }
+
+  type testDeleteUsingPOSTParams = {
+    /** key */
+    key: string
+  }
+
   type testDownloadFileUsingGETParams = {
     /** filepath */
-    filepath?: string
+    filepath: string
+  }
+
+  type testDownloadStreamUsingGETParams = {
+    /** filepath */
+    filepath: string
+  }
+
+  type testListObjectsUsingPOSTParams = {
+    /** maxKeys */
+    maxKeys?: number
+    /** prefix */
+    prefix?: string
+  }
+
+  type testMoveUsingPOSTParams = {
+    /** destKey */
+    destKey: string
+    /** srcKey */
+    srcKey: string
+  }
+
+  type testObjectExistsUsingGETParams = {
+    /** key */
+    key: string
+  }
+
+  type uploadPartUsingPOSTParams = {
+    /** key */
+    key: string
+    /** partNumber */
+    partNumber: number
+    /** uploadId */
+    uploadId: string
+  }
+
+  type uploadPictureStreamUsingPOSTParams = {
+    category?: string
+    id?: number
+    introduction?: string
+    name?: string
+    tags?: string[]
   }
 
   type uploadPictureUsingPOSTParams = {
